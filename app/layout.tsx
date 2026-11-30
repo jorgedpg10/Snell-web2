@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Chakra_Petch, Manrope } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const chakra = Chakra_Petch({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-chakra",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -61,16 +69,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
-  colorScheme: "dark",
+  themeColor: "#353535",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-EC" className={jakarta.variable}>
-      <body className="font-sans">{children}</body>
+    <html lang="es-EC" className={`${chakra.variable} ${manrope.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
