@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Paleta de marca Snell */
+@theme {
+  --color-brand: #22d3ee;     /* Cian eléctrico */
+  --color-brand-2: #0e7490;   /* Cian profundo */
+  --color-carbon: #353535;    /* Carbón */
+  --color-ink: #0b1220;       /* Tinta */
+  --color-snow: #f8fafc;      /* Neutros fríos */
+  --color-night: #0f1828;     /* Tinta un tono más claro, para secciones */
+  --color-panel: #131d30;     /* Tarjetas */
+  --color-line: #24324a;      /* Bordes */
+  --color-mute: #a3b1c6;      /* Texto secundario */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-snow);
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-brand), #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-glow {
+  background:
+    radial-gradient(55% 50% at 15% 10%, rgb(34 211 238 / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 85% 30%, rgb(14 116 144 / 0.35), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
