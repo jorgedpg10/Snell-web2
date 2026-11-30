@@ -1,51 +1,48 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import { nav } from "@/lib/site";
-import { Logo } from "./Logo";
+import { Menu, X } from "lucide-react";
+import { btnPrimary, links } from "@/lib/ui";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#inicio" aria-label="Snell, ir al inicio">
-          <Logo />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-on-graphite/10 bg-graphite/95 backdrop-blur">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:h-28">
+        <a href="#inicio" aria-label="Snell">
+          <img src="/snell-logo-full.webp" alt="Snell" width={900} height={381} fetchPriority="high" className="h-12 w-auto lg:h-24" />
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm text-mute transition hover:text-snow">
-              {n.label}
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map(([l, h]) => (
+            <a key={h} href={h} className="text-sm font-medium text-on-graphite-muted transition hover:text-primary">
+              {l}
             </a>
           ))}
-          <a href="#contacto" className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-ink transition hover:bg-brand-2 hover:text-snow">
+          <a href="#contacto" className={`${btnPrimary} px-5 py-2 text-sm`}>
             Contáctanos
           </a>
-        </nav>
+        </div>
         <button
-          type="button"
-          className="rounded-lg p-2 text-snow md:hidden"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          className="text-on-graphite md:hidden"
+          aria-label="Menú"
           aria-expanded={open}
-          aria-controls="menu-movil"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(!open)}
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
+          {open ? <X /> : <Menu />}
         </button>
-      </div>
+      </nav>
       {open && (
-        <nav id="menu-movil" aria-label="Móvil" className="border-t border-line/60 bg-ink px-4 pb-4 md:hidden">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-mute hover:text-snow">
-              {n.label}
+        <div className="flex flex-col gap-4 border-t border-on-graphite/10 px-5 py-5 md:hidden">
+          {links.map(([l, h]) => (
+            <a key={h} href={h} onClick={() => setOpen(false)} className="text-on-graphite">
+              {l}
             </a>
           ))}
-          <a href="#contacto" onClick={() => setOpen(false)} className="mt-2 block rounded-full bg-brand px-5 py-3 text-center font-semibold text-ink">
+          <a href="#contacto" onClick={() => setOpen(false)} className={btnPrimary}>
             Contáctanos
           </a>
-        </nav>
+        </div>
       )}
     </header>
   );
