@@ -3,11 +3,16 @@ frontend:
   phases:
     preBuild:
       commands:
+        # Next.js 16 necesita Node 20.9 o superior; la imagen de Amplify trae una versión anterior por defecto.
+        - nvm install 22
+        - nvm use 22
+        - node -v
         - npm ci
     build:
       commands:
         - npm run build
   artifacts:
+    # Sitio 100% estático (output: "export"): se publica la carpeta out/
     baseDirectory: out
     files:
       - '**/*'
